@@ -17,7 +17,7 @@
 
 namespace board
 {
-  const char *const board_name = "ESP32-S3-LCD-1.85";
+  const char *const board_name = "Waveshare ESP32-S3-LCD-1.85";
   const bool is_round = true;
 
   namespace

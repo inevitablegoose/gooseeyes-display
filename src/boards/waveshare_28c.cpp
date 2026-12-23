@@ -1,6 +1,5 @@
 #include "board.h"
 #include <Wire.h>
-// in full honesty Claude wrote this. I did test it
 // https://docs.waveshare.com/ESP32-S3-LCD-2.8C
 // adapted from https://github.com/stefankn/esp32-s3-lcd-2.8c-template (Waveshare's demo driver)
 // and https://github.com/Pithone/RoundDemoDisplayUI480p

@@ -7,7 +7,7 @@
 // No PSRAM framebuffer: everything drawn goes straight over SPI.
 namespace board
 {
-  const char *const board_name = "ESP32-S3-LCD-1.28";
+  const char *const board_name = "Waveshare ESP32-S3-LCD-1.28";
   const bool is_round = true;
 
   namespace
