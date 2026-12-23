@@ -1,4 +1,5 @@
 .pio/
+platformio.ini
 
 workspace.code-workspace
 .vscode/
