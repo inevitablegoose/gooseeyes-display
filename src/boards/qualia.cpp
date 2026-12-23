@@ -45,16 +45,18 @@ namespace board
   const char *const board_name = "Adafruit Qualia ESP32-S3 RGB666: 4.58in 320x960 Rectangle";
   const bool is_round = false;
   #endif
+
+  Arduino_XCA9554SWSPI *expander = nullptr; //this is set in init_display()
+
 // adapted from https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/main/Qualia/Qualia_S3_Product_Demo/Qualia_S3_Product_Demo.ino
 // also this https://learn.adafruit.com/adafruit-qualia-esp32-s3-for-rgb666-displays/arduino-rainbow-demo
 // SPDX-FileCopyrightText: 2023 Limor Fried for Adafruit Industries
 // SPDX-License-Identifier: MIT
   Arduino_GFX *init_display()
   {
-    Arduino_XCA9554SWSPI *expander = new Arduino_XCA9554SWSPI(
+    expander = new Arduino_XCA9554SWSPI(
         PCA_TFT_RESET, PCA_TFT_CS, PCA_TFT_SCK, PCA_TFT_MOSI,
         &Wire, 0x3F);
-
     Arduino_ESP32RGBPanel *rgbpanel = new Arduino_ESP32RGBPanel(
         TFT_DE, TFT_VSYNC, TFT_HSYNC, TFT_PCLK,
         TFT_R1, TFT_R2, TFT_R3, TFT_R4, TFT_R5,
@@ -123,9 +125,11 @@ namespace board
     return gfx;
   }
 
-  // TODO: not implemented yet
   void set_backlight(uint8_t level)
   {
-    (void)level;
+    if (expander){
+      expander->pinMode(PCA_TFT_BACKLIGHT, OUTPUT);
+      expander->digitalWrite(PCA_TFT_BACKLIGHT, level ? HIGH : LOW); //anything that isn't 0 is on
+    }
   }
 }
