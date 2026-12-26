@@ -1,4 +1,6 @@
 #include <Arduino.h>
+#include "boards/board.h"
+#include "../lib/inout/inout.h"
 
 // put function declarations here:
 int myFunction(int, int);

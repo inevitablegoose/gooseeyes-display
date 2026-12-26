@@ -15,4 +15,5 @@ Things that are specific to particular boards and displays. This is in /src inst
     - 3.2" 320x820 Rectangle
     - 3.7" 240x960 Rectangle
     - 4.58" 320x960 Rectangle
-there is some AI generated code used mostly verbatim. Everything in tested has been tested on real hardware. This is mainly because I don't find writing drivers fun haha
+there is some AI generated code used mostly verbatim (as of now it's the waveshare boards). Everything in tested has been tested on real hardware. 
+This is mainly because I don't find writing drivers fun haha
