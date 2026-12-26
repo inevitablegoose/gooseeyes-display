@@ -1,5 +1,6 @@
 # gooseeyes-display architecture
 eyes of goose. gooseeyes.
+
 **Status:** mid-rewrite. here be geese things will change
 ## current stuff
 - there's a plan, a layout and some rudimentary documentation
@@ -19,6 +20,10 @@ eyes of goose. gooseeyes.
 - controls that isn't literally just sending the same data to 2 eye boards
     - synchronization?
 - state machine defined in the rig asset so we have custom controllers (like unity animation controllers)
+## libraries used
+[CNMAT/OSC](https://github.com/CNMAT/OSC)
+
+[Arduino_GFX](https://github.com/moononournation/Arduino_GFX)
 ## current program layout
 ```mermaid
 flowchart TD;
