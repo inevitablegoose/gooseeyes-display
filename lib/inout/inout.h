@@ -1,17 +1,16 @@
 namespace io
 {
-    
+    access_point *init_ap();
 }
 
-namespace ap
+class access_point
 {
-    extern const bool is_active;
-    extern const char *const ssid;
-    extern const char *const password;
-    bool init_ap(); //true if initialization suceeds
-}
+    bool is_active;
+    char *ssid;
+    char *password;
+};
 
-namespace UART
+class UART_bus
 {
-    extern const bool is_active;
-}
+    bool is_active;
+};
