@@ -77,48 +77,48 @@ namespace board
     Arduino_RGB_Display *gfx = new Arduino_RGB_Display(
     // 3.4" 480x480 square display
       #ifdef PANEL_SQUARE_34_480
-      480 /* width */, 480 /* height */, rgbpanel, 0 /* rotation */, true /* auto_flush */,
+      480 /* width */, 480 /* height */, rgbpanel, 0 /* rotation */, auto_flush /* auto_flush */,
       expander, GFX_NOT_DEFINED /* RST */, tl034wvs05_b1477a_init_operations, sizeof(tl034wvs05_b1477a_init_operations)
       #endif
     // 4.0" 480x480 square 
       #ifdef PANEL_SQUARE_40_480
-      480 /* width */, 480 /* height */, rgbpanel, 0 /* rotation */, true /* auto_flush */,
+      480 /* width */, 480 /* height */, rgbpanel, 0 /* rotation */, auto_flush /* auto_flush */,
       expander, GFX_NOT_DEFINED /* RST */, tl040wvs03_init_operations, sizeof(tl040wvs03_init_operations)
       #endif
     // 4.0" 720x720 square display
       #ifdef PANEL_SQUARE_40_720
-      720 /* width */, 720 /* height */, rgbpanel, 0 /* rotation */, true /* auto_flush */,
+      720 /* width */, 720 /* height */, rgbpanel, 0 /* rotation */, auto_flush /* auto_flush */,
       expander, GFX_NOT_DEFINED /* RST */, NULL, 0
       #endif
 
 // 3.2" 320x820 rectangle bar display
       #ifdef PANEL_RECT_32_320_820
-      320 /* width */, 820 /* height */, rgbpanel, 0 /* rotation */, true /* auto_flush */,
+      320 /* width */, 820 /* height */, rgbpanel, 0 /* rotation */, auto_flush /* auto_flush */,
       expander, GFX_NOT_DEFINED /* RST */, tl032fwv01_init_operations, sizeof(tl032fwv01_init_operations)
       #endif
 // 3.7" 240x960 rectangle bar display
       #ifdef PANEL_RECT_37_240_960
-      240 /* width */, 960 /* height */, rgbpanel, 0 /* rotation */, true /* auto_flush */,
+      240 /* width */, 960 /* height */, rgbpanel, 0 /* rotation */, auto_flush /* auto_flush */,
       expander, GFX_NOT_DEFINED /* RST */, HD371001C40_init_operations, sizeof(HD371001C40_init_operations), 120 /* col_offset1 */
       #endif
 // 4.58" 320x960 rectangle bar display
       #ifdef PANEL_RECT_458_320_960
-      320 /* width */, 960 /* height */, rgbpanel, 0 /* rotation */, true /* auto_flush */,
+      320 /* width */, 960 /* height */, rgbpanel, 0 /* rotation */, auto_flush /* auto_flush */,
       expander, GFX_NOT_DEFINED /* RST */, HD458002C40_init_operations, sizeof(HD458002C40_init_operations), 80 /* col_offset1 */
       #endif
     // 2.1" round
       #ifdef PANEL_ROUND_21_480
-      480 /* width */, 480 /* height */, rgbpanel, 0 /* rotation */, true /* auto_flush */,
+      480 /* width */, 480 /* height */, rgbpanel, 0 /* rotation */, auto_flush /* auto_flush */,
       expander, GFX_NOT_DEFINED /* RST */, TL021WVC02_init_operations, sizeof(TL021WVC02_init_operations)
       #endif
     // 2.8" 480x480 round display
       #ifdef PANEL_ROUND_28_480
-      480 /* width */, 480 /* height */, rgbpanel, 0 /* rotation */, true /* auto_flush */,
+      480 /* width */, 480 /* height */, rgbpanel, 0 /* rotation */, auto_flush /* auto_flush */,
       expander, GFX_NOT_DEFINED /* RST */, TL028WVC01_init_operations, sizeof(TL028WVC01_init_operations)
       #endif
     // 4.0" 720x720 round display
       #ifdef PANEL_ROUND_40_720
-      720 /* width */, 720 /* height */, rgbpanel, 0 /* rotation */, true /* auto_flush */,
+      720 /* width */, 720 /* height */, rgbpanel, 0 /* rotation */, auto_flush /* auto_flush */,
       expander, GFX_NOT_DEFINED /* RST */, hd40015c40_init_operations, sizeof(hd40015c40_init_operations)
       #endif
     );

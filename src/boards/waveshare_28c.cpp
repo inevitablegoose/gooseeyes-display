@@ -228,7 +228,7 @@ namespace board
         0 /* de_idle_high */, 0 /* pclk_idle_high */, 480 * 10 /* bounce_buffer_size_px */);
 
     return new Arduino_RGB_Display(
-        480 /* width */, 480 /* height */, rgbpanel, 0 /* rotation */, true /* auto_flush */,
+        480 /* width */, 480 /* height */, rgbpanel, 0 /* rotation */, auto_flush /* auto_flush */,
         bus, GFX_NOT_DEFINED /* RST: handled by WaveshareBus */,
         waveshare_28c_init_operations, sizeof(waveshare_28c_init_operations));
   }
