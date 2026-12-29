@@ -5,6 +5,7 @@ namespace io
 
 class access_point
 {
+public:
     bool is_active;
     char *ssid;
     char *password;
@@ -12,5 +13,6 @@ class access_point
 
 class UART_bus
 {
+public:
     bool is_active;
 };
