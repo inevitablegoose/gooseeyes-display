@@ -10,7 +10,7 @@ namespace canvas
 
     Arduino_GFX* init_framebuffer();
     void flush_all();
-    //there's board::flush_dirty_rect to note too
+    void flush_dirty();
 
     // this is a bounding box surrounding all changes to the canvas
     // we just have one that surround everything

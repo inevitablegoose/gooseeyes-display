@@ -1,5 +1,4 @@
 .pio/
 workspace.code-workspace
 .vscode/
-stupidnotes.md
-flush_rect_guide.md
+docs/ignore/

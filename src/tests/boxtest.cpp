@@ -20,7 +20,7 @@ void setup()
     }
     canvas::framebuffer->fillScreen(RGB565_BLACK);
     board::set_backlight(255);
-    updateDisplay();
+    canvas::flush_all(); // push the black clear once, whole screen
     randomSeed(analogRead(1));
 }
 
@@ -39,9 +39,10 @@ void drawRect()
 
     uint16_t randColor = RGB565(random(256),random(256),random(256));
     canvas::framebuffer->drawRect(x1, y1, w, h, randColor);
+    canvas::dirtyBox.add(x1, y1, w, h);
 }
 
 void updateDisplay()
 {
-    canvas::flush_all();
+    canvas::flush_dirty();
 }

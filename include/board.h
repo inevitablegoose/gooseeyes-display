@@ -9,5 +9,5 @@ namespace board
   inline constexpr bool auto_flush = false;
   Arduino_GFX *init_display(); // build the bus/panel, return the GFX object
   void set_backlight(uint8_t level);
-  void flush_rect(const uint16_t *src, int16_t x, int16_t y, int16_t w, int16_t h, int16_t stride = stride);
+  void flush_rect(uint16_t *src, int16_t x, int16_t y, int16_t w, int16_t h, int16_t stride = board::stride);
 }
