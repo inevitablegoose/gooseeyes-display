@@ -9,11 +9,12 @@ namespace canvas
     dirty_rect dirtyBox;
 
     Arduino_GFX* init_framebuffer(){
-        return new Arduino_Canvas(display->width(), /* width */ display->height(), /* height */ display);
+        return new Arduino_Canvas(display->width() /* width */, display->height() /* height */, display);
     }
 
     void flush_all(){
-        framebuffer->flush();
+        framebuffer->flush(); // copies the canvas into the display's framebuffer
+        display->flush();     // with auto_flush off, RGB displays need this to write the CPU cache back to PSRAM
     }
     
     void dirty_rect::add(int16_t x, int16_t y, int16_t w, int16_t h) {

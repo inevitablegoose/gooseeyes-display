@@ -10,8 +10,17 @@ void updateDisplay();
 
 void setup()
 {
+    Serial.begin(115200);
     canvas::display = board::init_display();
     canvas::framebuffer = canvas::init_framebuffer();
+    // Arduino_Canvas::begin() also calls display->begin(), so don't begin the display separately
+    if (!canvas::framebuffer->begin())
+    {
+        Serial.println("framebuffer->begin() failed!");
+    }
+    canvas::framebuffer->fillScreen(RGB565_BLACK);
+    board::set_backlight(255);
+    updateDisplay();
     randomSeed(analogRead(1));
 }
 
