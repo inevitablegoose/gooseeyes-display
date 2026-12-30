@@ -30,23 +30,25 @@ flowchart TD;
     setup["setup()"] --> board
     setup --> |"littlefs setup"|asset
     
-    board["board.h, board setup"]
+    board["board, board setup"]
     board --> |board specific .cpp file|board
     board --> |"passes *initdisplay"| canvas
     board --> |"gives set_backlight()"| inout
+    inout <--> |"settings menu"| rig
 
-    inout[inout.h, Input-Output]
+    inout[io, Input-Output]
     s["serial protocol"] -->|"(currently the only form of real time control)"|inout
     w["access point"] <-->|config|inout
     b["bluetooth, ESP-NOW"] -.->|"(future) control"|inout 
     inout <--> |"uploading eye assets"| asset
 
-    asset["assets.h, Eye Assets (rigging info, art)"]
+    asset["assets, Eye Assets (rigging info, art)"]
     asset --> |"rig and clean art"|rig
     asset -.-> |"(future) parsing state machine"|asset
 
-    inout --> |"rig.h, control data"|rig
+    inout --> |"rig, control data"|rig
     rig <--> |"modifies canvas, gets status"|canvas
-    canvas["canvas.h, gfx canvas"] --> |"flushes framebuffer"|display
+    canvas <-->|"tracks dirty rects"|canvas
+    canvas["canvas, arduino_gfx framebuffer and display"] --> |"flushes framebuffer"|display[the actual physical display]
 
 ```
