@@ -18,8 +18,16 @@ namespace canvas
     }
     
     void dirty_rect::add(int16_t x, int16_t y, int16_t w, int16_t h) {
-            if (x < 0 || y < 0 || w <=0 || h <= 0){ //invalid?
+            if (w <=0 || h <= 0){ //invalid?
                 return;
+            }
+            if (x < 0){
+                w += x;
+                x = 0;
+            }
+            if (y < 0){
+                h += y;
+                y = 0;
             }
 
             if(!dirty){
@@ -29,13 +37,13 @@ namespace canvas
             } else {
                 x1 = min(x1, x);
                 y1 = min(y1, y);
-                if (x + w > display->width() - 1){
-                    x2 = display->width() - 1;
+                if (x + w > display->width()){
+                    x2 = display->width();
                 } else {
                     x2 = max(x2, static_cast<int16_t>(x + w));
                 }
-                if (y + h > display->height() - 1){
-                    y2 = display->height() - 1;
+                if (y + h > display->height()){
+                    y2 = display->height();
                 } else {
                     y2 = max(y2, static_cast<int16_t>(y + h));
                 }
@@ -44,7 +52,5 @@ namespace canvas
     }
 
     void dirty_rect::clear() { dirty = false; }
-
-    void flush_dirty_rect(){}
 }
 

@@ -1,7 +1,3 @@
-namespace io
-{
-    access_point *init_ap();
-}
 
 class access_point
 {
@@ -16,3 +12,7 @@ class UART_bus
 public:
     bool is_active;
 };
+namespace io
+{
+    access_point *init_ap();
+}

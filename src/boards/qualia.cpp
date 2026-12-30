@@ -122,6 +122,7 @@ namespace board
       expander, GFX_NOT_DEFINED /* RST */, hd40015c40_init_operations, sizeof(hd40015c40_init_operations)
       #endif
     );
+    const u16_t stride = gfx->width();
     return gfx;
   }
 

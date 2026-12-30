@@ -2,6 +2,6 @@
   "name": "canvas",
   "version": "0.0.0",
   "dependencies": {
-    "moononournation/GFX Library for Arduino": "^1.6.9"
+    "moononournation/GFX Library for Arduino": "^1.7.0"
   }
 }
