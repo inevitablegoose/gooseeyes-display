@@ -40,7 +40,7 @@ namespace board
 
     bool backlight_attached = false;
   }
-  Arduino_GC9A01 *tft = nullptr;
+  Arduino_GC9A01 *tft = nullptr; // we expose this for flush_rect
   Arduino_GFX *init_display()
   {
     Arduino_DataBus *bus = new Waveshare128Bus();

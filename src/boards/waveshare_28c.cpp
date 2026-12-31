@@ -215,7 +215,7 @@ namespace board
     bool backlight_attached = false;
   }
   
-  Arduino_RGB_Display *gfx = nullptr;
+  Arduino_RGB_Display *gfx = nullptr; // we expose this for flush_rect
 
   Arduino_GFX *init_display()
   {

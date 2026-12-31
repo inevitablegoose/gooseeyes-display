@@ -589,7 +589,7 @@ namespace board
 
     bool backlight_attached = false;
   }
-  Waveshare185Display *tft = nullptr;
+  Waveshare185Display *tft = nullptr; // we expose this for flush_rect
   Arduino_GFX *init_display()
   {
     tft = new Waveshare185Display(new Waveshare185Bus());
