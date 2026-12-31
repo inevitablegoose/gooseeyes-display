@@ -57,7 +57,7 @@ namespace board
   #endif
 
   Arduino_XCA9554SWSPI *expander = nullptr; //this is set in init_display()
-  Arduino_RGB_Display *gfx = nullptr;
+  Arduino_RGB_Display *gfx = nullptr; // we expose this for flush_rect
 // adapted from https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/main/Qualia/Qualia_S3_Product_Demo/Qualia_S3_Product_Demo.ino
 // also this https://learn.adafruit.com/adafruit-qualia-esp32-s3-for-rgb666-displays/arduino-rainbow-demo
 // SPDX-FileCopyrightText: 2023 Limor Fried for Adafruit Industries
@@ -84,7 +84,7 @@ namespace board
         1 /* vsync_polarity */, 16 /* vsync_front_porch */, 2 /* vsync_pulse_width */, 18 /* vsync_back_porch */
         #endif
       );
-
+    
     gfx = new Arduino_RGB_Display(
     // 3.4" 480x480 square display
       #ifdef PANEL_SQUARE_34_480

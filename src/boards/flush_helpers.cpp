@@ -1,6 +1,7 @@
 #include "flush_helpers.h"
-namespace board 
+namespace board // in namespace board because they support board::flush_rect
 {
+    // for (QSPI, SPI) screens
     void flush_rect_tft(uint16_t *src, Arduino_TFT *tft, int16_t x, int16_t y, int16_t w, int16_t h, int16_t stride)
     {
         tft->startWrite();
@@ -10,7 +11,7 @@ namespace board
         }
         tft->endWrite();
     }
-    
+    // for RGB parallel screens
     void flush_rect_rgb(uint16_t *src, Arduino_RGB_Display *rgb, int16_t x, int16_t y, int16_t w, int16_t h, int16_t stride){
         uint16_t *dsp = rgb->getFramebuffer();
         for (int16_t r = 0; r < h; r++){
