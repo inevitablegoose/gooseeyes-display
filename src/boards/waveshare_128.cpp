@@ -1,4 +1,5 @@
 #include "board.h"
+#include "flush_helpers.h"
 // https://docs.waveshare.com/ESP32-S3-LCD-1.28
 // pins from Waveshare's demo: https://github.com/waveshareteam/ESP32-S3-LCD-1.28 (DEV_Config.h)
 //
@@ -9,6 +10,7 @@ namespace board
 {
   const char *const board_name = "Waveshare ESP32-S3-LCD-1.28";
   const bool is_round = true;
+  const int16_t stride = 240;
 
   namespace
   {
@@ -38,11 +40,12 @@ namespace board
 
     bool backlight_attached = false;
   }
-
+  Arduino_GC9A01 *tft = nullptr; // we expose this for flush_rect
   Arduino_GFX *init_display()
   {
     Arduino_DataBus *bus = new Waveshare128Bus();
-    return new Arduino_GC9A01(bus, LCD_RST, 0 /* rotation */, true /* ips */, 240 /* width */, 240 /* height */);
+    tft = new Arduino_GC9A01(bus, LCD_RST, 0 /* rotation */, true /* ips */, 240 /* width */, 240 /* height */);
+    return tft;
   }
 
   void set_backlight(uint8_t level)
@@ -62,5 +65,8 @@ namespace board
 #else
     ledcWrite(0, level);
 #endif
+  }
+  void flush_rect(uint16_t *src, int16_t x, int16_t y, int16_t w, int16_t h, int16_t stride){
+    flush_rect_tft(src, tft, x, y, w, h, stride);
   }
 }

@@ -9,7 +9,7 @@
   Results are printed to serial and drawn on screen; the run repeats every minute.
 */
 #include <Arduino.h>
-#include "../boards/board.h"
+#include "board.h"
 
 static Arduino_GFX *gfx = nullptr;
 
