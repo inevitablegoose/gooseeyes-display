@@ -1,4 +1,5 @@
 #include "board.h"
+#include "flush_helpers.h"
 #include <Wire.h>
 // https://docs.waveshare.com/ESP32-S3-LCD-2.8C
 // adapted from https://github.com/stefankn/esp32-s3-lcd-2.8c-template (Waveshare's demo driver)
@@ -12,6 +13,7 @@ namespace board
 {
   const char *const board_name = "Waveshare ESP32-S3-LCD-2.8C";
   const bool is_round = true;
+  const int16_t stride = 480;
 
   namespace
   {
@@ -212,6 +214,8 @@ namespace board
 
     bool backlight_attached = false;
   }
+  
+  Arduino_RGB_Display *gfx = nullptr;
 
   Arduino_GFX *init_display()
   {
@@ -227,10 +231,11 @@ namespace board
         0 /* pclk_active_neg */, 18000000 /* prefer_speed */, false /* useBigEndian */,
         0 /* de_idle_high */, 0 /* pclk_idle_high */, 480 * 10 /* bounce_buffer_size_px */);
 
-    return new Arduino_RGB_Display(
-        480 /* width */, 480 /* height */, rgbpanel, 0 /* rotation */, true /* auto_flush */,
+    gfx = new Arduino_RGB_Display(
+        480 /* width */, 480 /* height */, rgbpanel, 0 /* rotation */, auto_flush /* auto_flush */,
         bus, GFX_NOT_DEFINED /* RST: handled by WaveshareBus */,
         waveshare_28c_init_operations, sizeof(waveshare_28c_init_operations));
+    return gfx;
   }
 
   void set_backlight(uint8_t level)
@@ -250,5 +255,9 @@ namespace board
 #else
     ledcWrite(0, level);
 #endif
+  }
+
+  void flush_rect(uint16_t *src, int16_t x, int16_t y, int16_t w, int16_t h, int16_t stride){
+    flush_rect_rgb(src, gfx, x, y, w, h, stride);
   }
 }

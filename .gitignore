@@ -1,3 +1,4 @@
 .pio/
 workspace.code-workspace
 .vscode/
+docs/ignore/

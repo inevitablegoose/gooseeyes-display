@@ -1,4 +1,5 @@
 Things that are specific to particular boards and displays. This is in /src instead of /lib because platformio needs to be able to filter out source files based on the specific hardware
+
 ## Tested Boards and Displays
 - Adafruit Qualia ESP32-S3 RGB666:
     - 2.8" 480x480 Round
@@ -15,5 +16,8 @@ Things that are specific to particular boards and displays. This is in /src inst
     - 3.2" 320x820 Rectangle
     - 3.7" 240x960 Rectangle
     - 4.58" 320x960 Rectangle
-there is some AI generated code used mostly verbatim (as of now it's the waveshare boards). Everything in tested has been tested on real hardware. 
+
+canvas::flush_dirty_rect() is in here too. this is because different displays vary based on how they handle dirty rectangles.
+
+there is some AI generated code used mostly verbatim (as of now it's the waveshare board drivers). Everything in tested has been tested on real hardware. 
 This is mainly because I don't find writing drivers fun haha
