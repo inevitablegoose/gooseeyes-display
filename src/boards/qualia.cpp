@@ -56,8 +56,12 @@ namespace board
   const int16_t stride = 320;
   #endif
 
-  Arduino_XCA9554SWSPI *expander = nullptr; //this is set in init_display()
-  Arduino_RGB_Display *gfx = nullptr; // we expose this for flush_rect
+  namespace //anonymous namespace
+  {
+    Arduino_XCA9554SWSPI *expander = nullptr; // set in init_display(), used by set_backlight()
+    Arduino_RGB_Display *gfx = nullptr; // set in init_display(), used by flush_rect()
+  }
+
 // adapted from https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/main/Qualia/Qualia_S3_Product_Demo/Qualia_S3_Product_Demo.ino
 // also this https://learn.adafruit.com/adafruit-qualia-esp32-s3-for-rgb666-displays/arduino-rainbow-demo
 // SPDX-FileCopyrightText: 2023 Limor Fried for Adafruit Industries

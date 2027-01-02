@@ -2,8 +2,6 @@
 
 namespace canvas 
 {
-    int16_t width;
-    int16_t height;
     Arduino_GFX* display = nullptr;
     Arduino_GFX* framebuffer = nullptr;
     dirty_rect dirtyBox;

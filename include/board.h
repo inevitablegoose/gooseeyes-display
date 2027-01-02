@@ -5,7 +5,7 @@ namespace board
 {
   extern const char *const board_name;
   extern const bool is_round;
-  extern const int16_t stride;
+  extern const int16_t stride; //pixels
   inline constexpr bool auto_flush = false;
   Arduino_GFX *init_display(); // build the bus/panel, return the GFX object
   void set_backlight(uint8_t level);

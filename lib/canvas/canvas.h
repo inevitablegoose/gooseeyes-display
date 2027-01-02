@@ -3,8 +3,6 @@
 
 namespace canvas
 {
-    extern int16_t width;
-    extern int16_t height;
     extern Arduino_GFX* display; //we pass board::init_display() to this
     extern Arduino_GFX* framebuffer; //init_framebuffer() is passed after display is initialized
 
