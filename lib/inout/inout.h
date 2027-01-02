@@ -15,5 +15,6 @@ public:
 };
 namespace io
 {
+    extern access_point active_ap;
     access_point *init_ap();
 }
