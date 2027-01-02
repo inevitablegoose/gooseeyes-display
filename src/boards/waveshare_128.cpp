@@ -13,7 +13,7 @@ namespace board
   const int16_t stride = 240;
 
   namespace
-  {
+  { //anonymous namespace
     constexpr int8_t LCD_DC = 8;
     constexpr int8_t LCD_CS = 9;
     constexpr int8_t LCD_SCK = 10;
@@ -39,8 +39,9 @@ namespace board
     };
 
     bool backlight_attached = false;
+    Arduino_GC9A01 *tft = nullptr; // set in init_display(), used by flush_rect()
   }
-  Arduino_GC9A01 *tft = nullptr; // we expose this for flush_rect
+
   Arduino_GFX *init_display()
   {
     Arduino_DataBus *bus = new Waveshare128Bus();

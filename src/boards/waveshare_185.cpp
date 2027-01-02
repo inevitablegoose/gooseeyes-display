@@ -23,7 +23,7 @@ namespace board
   const int16_t stride = 360;
 
   namespace
-  {
+  { //anonymous namespace
     constexpr int8_t I2C_SDA = 11;
     constexpr int8_t I2C_SCL = 10;
 
@@ -588,8 +588,9 @@ namespace board
     };
 
     bool backlight_attached = false;
+    Waveshare185Display *tft = nullptr; // set in init_display(), used by flush_rect()
   }
-  Waveshare185Display *tft = nullptr; // we expose this for flush_rect
+
   Arduino_GFX *init_display()
   {
     tft = new Waveshare185Display(new Waveshare185Bus());

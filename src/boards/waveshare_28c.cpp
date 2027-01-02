@@ -16,7 +16,7 @@ namespace board
   const int16_t stride = 480;
 
   namespace
-  {
+  { //anonymous namespace
     constexpr int8_t I2C_SDA = 15;
     constexpr int8_t I2C_SCL = 7;
 
@@ -213,9 +213,8 @@ namespace board
         DELAY, 50};
 
     bool backlight_attached = false;
+    Arduino_RGB_Display *gfx = nullptr; // set in init_display(), used by flush_rect()
   }
-  
-  Arduino_RGB_Display *gfx = nullptr; // we expose this for flush_rect
 
   Arduino_GFX *init_display()
   {
